@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Black Swan — Limbery Mead, Luton</title>
+<meta name="description" content="A welcoming community pub on Black Swan Lane, Limbery Mead. Live music, darts and pool, big-screen sport, a proper beer garden. LU3 2LU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2A22;          /* saloon-green wainscot */
+  --moss:#3F5147;         /* lichen */
+  --brass:#C7B486;        /* polished brass / candle */
+  --cream:#F4EFE6;        /* candle cream */
+  --paper:#EFE7D6;        /* warmer paper for slabs */
+  --display:'Playfair Display', 'Source Serif 4', Georgia, serif;
+  --body:'Source Serif 4', Georgia, serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:clamp(1rem,.7rem + .6vw,1.125rem);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.13 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.32'/></svg>");
+  mix-blend-mode:multiply;
+  opacity:.35;
+}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;letter-spacing:-.015em}
+p{text-wrap:pretty;hyphens:auto}
+a{color:inherit}
+
+/* ----------  TOP BAR  ---------- */
+.bar{
+  position:relative;z-index:5;
+  background:var(--ink);color:var(--cream);
+  border-bottom:1px solid rgba(199,180,134,.35);
+}
+.bar__inner{
+  max-width:1320px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem clamp(1.1rem,4vw,2.5rem);
+  font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;
+}
+.bar__post{font-family:var(--display);font-style:italic;letter-spacing:0;text-transform:none;font-size:.95rem;color:var(--brass)}
+.bar__tel{color:var(--cream);text-decoration:none;font-weight:600;border-bottom:1px solid transparent;transition:border-color .25s}
+.bar__tel:hover{border-color:var(--brass)}
+
+/* ----------  MASTHEAD  ---------- */
+.masthead{
+  position:relative;
+  background:var(--ink);color:var(--cream);
+  padding:clamp(2.5rem,7vw,6rem) clamp(1.1rem,4vw,3rem) clamp(3rem,8vw,7rem);
+  overflow:hidden;
+}
+.masthead::after{
+  /* soft inner brass vignette */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 80% 20%, rgba(199,180,134,.18), transparent 60%);
+}
+.masthead__grid{
+  position:relative;z-index:2;
+  max-width:1320px;margin:auto;
+  display:grid;grid-template-columns:1fr;gap:2.4rem;
+}
+.eyebrow{
+  font-family:var(--display);font-style:italic;font-weight:400;
+  color:var(--brass);font-size:clamp(1rem,1.6vw,1.4rem);
+}
+.eyebrow span{display:inline-block;width:1.6rem;height:1px;background:var(--brass);vertical-align:middle;margin-right:.7rem}
+
+h1.title{
+  font-family:var(--display);
+  font-size:clamp(3.4rem,12vw,11.5rem);
+  line-height:.92;
+  letter-spacing:-.03em;
+  font-weight:900;
+}
+h1.title em{font-style:italic;font-weight:400;color:var(--brass)}
+
+.lede{
+  max-width:48ch;
+  font-size:clamp(1.05rem,.9rem + .4vw,1.25rem);
+  line-height:1.55;
+  color:rgba(244,239,230,.85);
+}
+.lede strong{color:var(--brass);font-weight:600;font-style:italic;font-family:var(--display);font-size:1.08em}
+
+.masthead__meta{
+  display:flex;flex-wrap:wrap;gap:1rem 2.5rem;
+  font-size:.92rem;letter-spacing:.04em;
+  border-top:1px solid rgba(199,180,134,.25);
+  padding-top:1.4rem;margin-top:.6rem;
+  align-items:baseline;
+}
+.masthead__meta dt{text-transform:uppercase;font-size:.72rem;letter-spacing:.18em;color:var(--brass);margin-bottom:.2rem}
+.masthead__meta dd{font-family:var(--display);font-size:1.1rem;line-height:1.3}
+.masthead__meta dd a{text-decoration:none;border-bottom:1px solid rgba(199,180,134,.4);padding-bottom:1px;transition:border-color .25s,color .25s}
+.masthead__meta dd a:hover{border-color:var(--brass);color:var(--brass)}
+.masthead__meta > div{min-width:9rem}
+
+/* swan mark */
+.mark{
+  position:absolute;
+  right:clamp(-2rem,-4vw,-3rem);bottom:-2rem;
+  width:min(38vw,420px);
+  color:var(--moss);
+  opacity:.55;
+  pointer-events:none;
+  z-index:1;
+}
+@media (min-width:900px){
+  .mark{opacity:.4;width:min(34vw,460px);right:2rem;bottom:-3rem}
+}
+
+/* ----------  MARQUEE  ---------- */
+.marquee{
+  background:var(--brass);color:var(--ink);
+  overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  position:relative;z-index:3;
+}
+.marquee__track{
+  display:flex;gap:3.2rem;
+  white-space:nowrap;
+  padding:.95rem 0;
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.1rem,2.2vw,1.7rem);
+  letter-spacing:-.005em;
+  animation:scroll 38s linear infinite;
+  width:max-content;
+}
+.marquee__track span{display:inline-flex;align-items:center;gap:3.2rem}
+.marquee__track .dot{width:.5rem;height:.5rem;background:var(--ink);border-radius:50%;display:inline-block}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .marquee__track{animation:none;white-space:normal;flex-wrap:wrap;padding:.95rem 1.2rem}
+}
+
+/* ----------  COLOURED SLABS  ---------- */
+section{position:relative;z-index:2}
+.slab{padding:clamp(3rem,7vw,6rem) clamp(1.1rem,4vw,3rem)}
+.slab__inner{max-width:1180px;margin:auto}
+
+.slab--cream{background:var(--cream);color:var(--ink)}
+.slab--paper{background:var(--paper);color:var(--ink)}
+.slab--moss{background:var(--moss);color:var(--cream)}
+.slab--ink{background:var(--ink);color:var(--cream)}
+
+.kicker{
+  font-family:var(--body);
+  font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--moss);
+  margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.85rem;
+}
+.slab--moss .kicker,.slab--ink .kicker{color:var(--brass)}
+.kicker::before{content:"";width:2.4rem;height:1px;background:currentColor;display:inline-block}
+
+h2.lead{
+  font-size:clamp(2.1rem,5vw,3.8rem);
+  line-height:1;
+  margin-bottom:1.4rem;
+  max-width:18ch;
+}
+h2.lead em{font-style:italic;color:var(--moss);font-weight:400}
+.slab--moss h2.lead em,.slab--ink h2.lead em{color:var(--brass)}
+
+.prose{max-width:62ch;font-size:clamp(1.05rem,.95rem + .25vw,1.2rem);line-height:1.65}
+.prose p + p{margin-top:1.1rem}
+.prose em{font-family:var(--display);font-style:italic;font-size:1.06em}
+
+/* About slab */
+.about{display:grid;grid-template-columns:1fr;gap:clamp(1.6rem,3vw,3rem);align-items:start}
+@media (min-width:780px){
+  .about{grid-template-columns:1fr 1.4fr}
+}
+.about__label{
+  font-family:var(--display);font-style:italic;
+  font-size:clamp(2rem,4vw,2.8rem);
+  line-height:1.05;color:var(--moss);
+}
+.about__label small{
+  display:block;font-style:normal;font-family:var(--body);
+  font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
+  margin-top:1rem;opacity:.7;
+}
+
+/* Three honest blocks */
+.three{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(2rem,4vw,3.5rem)}
+@media (min-width:820px){
+  .three{grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(30,42,34,.18)}
+}
+.card{
+  padding:clamp(1.6rem,3vw,2.4rem) clamp(1.2rem,2vw,1.8rem);
+  border-top:1px solid rgba(30,42,34,.18);
+}
+@media (min-width:820px){
+  .card{border-top:0;border-left:1px solid rgba(30,42,34,.18)}
+  .card:first-child{border-left:0}
+}
+.slab--moss .card{border-color:rgba(244,239,230,.18)}
+.card__no{
+  font-family:var(--display);font-style:italic;color:var(--brass);
+  font-size:1.05rem;display:block;margin-bottom:.7rem;
+}
+.card h3{
+  font-family:var(--display);font-size:clamp(1.55rem,2.6vw,2.1rem);
+  line-height:1.05;margin-bottom:.9rem;font-weight:700;
+}
+.card p{font-size:1.02rem;line-height:1.6;max-width:34ch}
+.slab--moss .card p{color:rgba(244,239,230,.86)}
+
+/* Find us */
+.find{display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,3.5rem);align-items:end}
+@media (min-width:880px){
+  .find{grid-template-columns:1.2fr 1fr}
+}
+.find__address{
+  font-family:var(--display);
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  line-height:1.15;
+  letter-spacing:-.005em;
+  font-weight:400;
+}
+.find__address span{display:block}
+.find__address strong{display:block;font-weight:900;font-size:1.4em;line-height:1;margin-bottom:.4rem;letter-spacing:-.025em}
+.find__post{color:var(--brass);font-style:italic}
+
+.find__actions{display:flex;flex-direction:column;gap:.9rem;font-family:var(--body)}
+.btn{
+  display:inline-flex;align-items:baseline;justify-content:space-between;gap:1.2rem;
+  padding:1.1rem 1.3rem;
+  border:1px solid var(--brass);
+  color:var(--cream);text-decoration:none;
+  font-family:var(--display);font-size:1.25rem;font-weight:400;
+  transition:background .25s,color .25s,border-color .25s;
+  letter-spacing:-.005em;
+}
+.btn em{font-style:italic;color:var(--brass);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-family:var(--body);transition:color .25s}
+.btn:hover{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.btn:hover em{color:var(--ink)}
+
+/* ----------  FOOTER  ---------- */
+footer{
+  background:var(--ink);color:var(--cream);
+  padding:clamp(3rem,6vw,5rem) clamp(1.1rem,4vw,3rem) clamp(2rem,4vw,3rem);
+  position:relative;z-index:2;
+}
+footer .inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr;gap:2.4rem;align-items:end}
+@media (min-width:780px){
+  footer .inner{grid-template-columns:1.4fr 1fr;gap:3rem}
+}
+.letterhead{
+  font-family:var(--display);
+  font-size:clamp(1.2rem,2vw,1.6rem);
+  line-height:1.3;
+}
+.letterhead .name{display:block;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:900;letter-spacing:-.025em;line-height:.95;margin-bottom:.6rem}
+.letterhead .name em{font-style:italic;font-weight:400;color:var(--brass)}
+.letterhead .line{display:block;font-size:.98rem;color:rgba(244,239,230,.85)}
+.letterhead .line + .line{margin-top:.15rem}
+.letterhead a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(199,180,134,.4)}
+.letterhead a:hover{border-bottom-color:var(--brass)}
+
+.colophon{
+  font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(244,239,230,.55);
+  text-align:right;
+}
+@media (max-width:779px){.colophon{text-align:left}}
+.colophon em{font-style:italic;font-family:var(--display);text-transform:none;letter-spacing:0;color:var(--brass);font-size:1.4em}
+
+/* ----------  SCROLL REVEAL  ---------- */
+@supports (animation-timeline: view()){
+  .reveal{
+    animation:rise both;
+    animation-timeline:view();
+    animation-range:entry 0% cover 28%;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(1.5rem)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- top bar -->
+<header class="bar">
+  <div class="bar__inner">
+    <span class="bar__post">The Black Swan · Limbery Mead</span>
+    <a class="bar__tel" href="tel:+441582526896">01582&nbsp;526896</a>
+  </div>
+</header>
+
+<!-- masthead -->
+<section class="masthead">
+  <div class="masthead__grid">
+    <p class="eyebrow"><span></span>A welcoming local — LU3 2LU</p>
+    <h1 class="title">The Black<br><em>Swan</em></h1>
+    <p class="lede">A proper community pub on Black Swan Lane. <strong>Quality drinks</strong>, live music on the right kind of weekend, the big games on the big screens, darts and pool waiting at the back, and a beer garden for when the weather plays ball.</p>
+
+    <dl class="masthead__meta">
+      <div>
+        <dt>Where</dt>
+        <dd>27 Black Swan Lane<br>Limbery Mead, Luton</dd>
+      </div>
+      <div>
+        <dt>Call</dt>
+        <dd><a href="tel:+441582526896">01582&nbsp;526896</a></dd>
+      </div>
+      <div>
+        <dt>Find us</dt>
+        <dd><a href="https://www.facebook.com/p/Black-Swan-Luton-100088544360036/" rel="noopener">On Facebook</a></dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- decorative swan -->
+  <svg class="mark" viewBox="0 0 400 300" aria-hidden="true">
+    <path fill="currentColor" d="M75 220c0-55 38-92 90-92 22 0 38 7 51 18-2-15-12-30-30-37-3-1-3-5 0-6 28-6 56 8 70 32 8 14 9 27 5 41 18 6 32 19 39 38 1 3-2 6-5 5-10-4-21-6-32-6h-3c5 14 4 30-5 44-2 3-7 1-6-3 3-13 0-26-9-37-7 4-15 7-24 8-44 6-86-2-117-5-15-1-26-1-24 0z M205 132c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7z"/>
+  </svg>
+</section>
+
+<!-- marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Live music<span class="dot"></span>Darts &amp; pool<span class="dot"></span>Big-screen sport<span class="dot"></span>Beer garden<span class="dot"></span>Quality drinks<span class="dot"></span>Limbery Mead · Luton<span class="dot"></span></span>
+    <span>Live music<span class="dot"></span>Darts &amp; pool<span class="dot"></span>Big-screen sport<span class="dot"></span>Beer garden<span class="dot"></span>Quality drinks<span class="dot"></span>Limbery Mead · Luton<span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- about -->
+<section class="slab slab--paper">
+  <div class="slab__inner about">
+    <div class="about__label reveal">
+      An ordinary<br>night,<br><em>done&nbsp;well.</em>
+      <small>On Black Swan Lane since the estate was new</small>
+    </div>
+    <div class="prose reveal">
+      <p>No menu boards out front, no chalk-scrawled mission statement. The Swan is the kind of pub you pop into for one and end up staying for three — somebody's birthday, somebody else's first pint of the week, a result on the telly that needs cheering at properly.</p>
+      <p>The bar is stocked the way a local bar should be: ales kept right, lagers cold, spirits priced for a regular's pocket. The pool table sees plenty of action. The darts board has its own quiet hierarchy. When a band's on, the whole room turns to face them. When the sun's out, the garden fills.</p>
+      <p><em>That's about it</em> — which is, of course, the entire point.</p>
+    </div>
+  </div>
+</section>
+
+<!-- three honest blocks -->
+<section class="slab slab--moss">
+  <div class="slab__inner">
+    <p class="kicker">What's on</p>
+    <h2 class="lead reveal">Drinks, sport, garden — <em>nothing fancy.</em></h2>
+
+    <div class="three">
+      <article class="card reveal">
+        <span class="card__no">№ 01</span>
+        <h3>Quality drinks, kept right</h3>
+        <p>Cask and keg, lager, cider, spirits and mixers — the full local-pub spread, served the way it ought to be served. Ask what's on the pumps when you come in.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card__no">№ 02</span>
+        <h3>Sport &amp; games</h3>
+        <p>Multiple big screens for the football, the rugby, the racing. A pool table that sees serious nights and friendly ones. Darts board in regular use. Pop in to see what's on.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card__no">№ 03</span>
+        <h3>Live music &amp; the beer garden</h3>
+        <p>Live music makes the room. The garden makes the summer. Both are worth showing up for — check the Swan's Facebook for what's on this weekend.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- find us -->
+<section class="slab slab--ink" id="find">
+  <div class="slab__inner">
+    <p class="kicker">Find us</p>
+    <div class="find">
+      <address class="find__address reveal" style="font-style:normal">
+        <strong>The Black Swan</strong>
+        <span>27 Black Swan Lane</span>
+        <span>Limbery Mead, Luton</span>
+        <span class="find__post">LU3 2LU</span>
+      </address>
+      <div class="find__actions reveal">
+        <a class="btn" href="tel:+441582526896">01582&nbsp;526896<em>Call the bar</em></a>
+        <a class="btn" href="https://www.facebook.com/p/Black-Swan-Luton-100088544360036/" rel="noopener">Facebook<em>What's on</em></a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Black+Swan+27+Black+Swan+Lane+Luton+LU3+2LU" rel="noopener">Open in Maps<em>LU3 · Luton</em></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="inner">
+    <div class="letterhead">
+      <span class="name">The Black<br><em>Swan</em></span>
+      <span class="line">27 Black Swan Lane · Limbery Mead</span>
+      <span class="line">Luton · Bedfordshire · LU3 2LU</span>
+      <span class="line"><a href="tel:+441582526896">01582&nbsp;526896</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/p/Black-Swan-Luton-100088544360036/" rel="noopener">Facebook</a></span>
+    </div>
+    <div class="colophon">
+      A welcoming local<br>
+      <em>since the estate was built</em><br><br>
+      © The Black Swan · Luton
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
